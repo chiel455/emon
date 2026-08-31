@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu 💗</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffd6e7, #fff0f6);
+            overflow: hidden;
+        }
+
+        .card {
+            width: 90%;
+            max-width: 500px;
+            padding: 40px 25px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(200, 100, 140, 0.25);
+        }
+
+        h1 {
+            color: #ff4f8b;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 30px;
+            background: #ff5c93;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            background: #ff3f7f;
+        }
+
+        #surprise {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            font-size: 25px;
+            animation: naik 5s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes naik {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h1>aloo cayangg 💗</h1>
+
+        <p>
+            emon imut my cayang cintaku nih ada imut imut
+            mwaaa
+        </p>
+
+        <button onclick="bukaSurprise()">
+            Pencet aku 💌
+        </button>
+
+        <div id="surprise">
+
+            <h2>💗 I LOVE YOU 💗</h2>
+
+            <p>
+                Makasih ya udah jadi orang yang spesial, berharga
+                buat aku. Semoga kita bisa terus ketawa,
+                cerita, dan bikin banyak kenangan bareng.
+            </p>
+
+            <p>
+                Jangan pergi ya 🥺💗
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function bukaSurprise() {
+            document.getElementById("surprise").style.display = "block";
+        }
+
+        function buatHati() {
+            const heart = document.createElement("div");
+
+            heart.className = "heart";
+            heart.innerHTML = "💗";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration =
+                (3 + Math.random() * 3) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(buatHati, 500);
+
+    </script>
